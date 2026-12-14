@@ -10,6 +10,10 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
+    env:
+      # run-camunda defaults to 7.22, which is no longer supported
+      CAMUNDA_VERSION: "7.24"
+
     steps:
       - name: Checkout
         uses: actions/checkout@v2
