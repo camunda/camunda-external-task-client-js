@@ -10,9 +10,19 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
+    env:
+      # run-camunda defaults to 7.22, which is no longer supported
+      CAMUNDA_VERSION: "7.24"
+
     steps:
       - name: Checkout
         uses: actions/checkout@v2
+      - name: Use Java
+        if: matrix.test-dir == './test'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
       - name: Use Node.js
         uses: actions/setup-node@v1
         with:
